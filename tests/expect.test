@@ -9,6 +9,21 @@ if {[lsearch [namespace children] ::tcltest] == -1} {
     # do this in a way that is backward compatible for Tcl 8.3
     namespace import ::tcltest::test ::tcltest::cleanupTests
 }
+
+tcltest::testConstraint tcl9 [package vsatisfies [package require Tcl] 9]
+
+# Some channel config depends on the main executable being expect
+proc is_expect_program {} {
+    return [expr {
+	[file tail [info nameofexecutable]] eq "expect" ? true : false
+    }]
+}
+
+# The channel profile in use depends on whether the main executable is expect
+proc expected_chan_profile {} {
+    return [expr {[is_expect_program] ? "replace" : "strict"}]
+}
+
 package require Expect
 
 catch {unset x}
@@ -242,6 +257,27 @@ EOF"
 } -result PASS
 
 file delete -force $filename
+
+test expect-chan-profile-1.1 {
+    Check standard channel profiles
+} -constraints tcl9 -body {
+    list \
+        [fconfigure stdin -profile] \
+        [fconfigure stdout -profile] \
+        [fconfigure stderr -profile]
+} -result [list [expected_chan_profile] [expected_chan_profile] replace]
+
+test expect-chan-profile-2.1 {
+    Check profile on opened channels
+} -constraints tcl9 -setup {
+    set fn [tcltest::makeFile "" expect-chan-test.txt]
+    set chan [::open $fn]
+} -cleanup {
+    close $chan
+    unset -nocomplain chan fn
+} -body {
+    fconfigure $chan -profile
+} -result [expected_chan_profile]
 
 cleanupTests
 return

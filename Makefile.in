@@ -272,6 +272,9 @@ shell: binaries libraries
 expectshell: binaries libraries
 	@$(TCLSH_ENV) expect $(SCRIPT)
 
+expecttest: binaries libraries
+	$(TCLSH_ENV) expect `@CYGPATH@ $(srcdir)/tests/all.tcl` $(TESTFLAGS)
+
 gdb:
 	$(TCLSH_ENV) gdb $(TCLSH_PROG) $(SCRIPT)
 

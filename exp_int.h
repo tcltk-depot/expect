@@ -52,6 +52,25 @@ const char *expErrnoMsg     (int);
 int	expListGetElements  (Tcl_Interp *interp, Tcl_Obj *objPtr,
 			        int *objcPtr, Tcl_Obj ***objvPtr);
 
+/*
+ * Tcl 9 enables strict profiles on channel by default. Channel data that
+ * is not encoded as per the configured channel encoding will raise an error.
+ * To avoid this, Expect sets the profile to "replace" which will replace
+ * invalid encoded bytes with an encoding specific replacement character
+ * U+FFFD for Unicode encodings. If you want the tcl8 profile instead,
+ * change EXP_CHAN_PROFILE below. This is NOT recommended as it treats
+ * invalid bytes as CP1252 which really means silently corrupt my data.
+ */
+#ifndef EXP_CHAN_PROFILE
+#define EXP_CHAN_PROFILE "replace"
+#endif
+#if TCL_MAJOR_VERSION > 8
+#define expSetChannelProfile(interp_, chan_) \
+    Tcl_SetChannelOption((interp_), (chan_), "-profile", EXP_CHAN_PROFILE)
+#else
+#define expSetChannelProfile(interp_, chan_) TCL_OK
+#endif
+
 #ifdef NO_STDLIB_H
 #  include "../compat/stdlib.h"
 #else

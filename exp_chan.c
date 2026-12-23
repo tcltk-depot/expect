@@ -753,6 +753,7 @@ expCreateChannel(
     Tcl_SetChannelOption(interp,esPtr->channel,"-buffering","none");
     Tcl_SetChannelOption(interp,esPtr->channel,"-blocking","0");
     Tcl_SetChannelOption(interp,esPtr->channel,"-translation","lf");
+    expSetChannelProfile(interp, esPtr->channel);
 
     esPtr->pid = pid;
 

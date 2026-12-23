@@ -17,11 +17,30 @@ would appreciate credit if this program or parts of it are used.
 #include "expect_tcl.h"
 #include <stdlib.h>
 
+#if TCL_MAJOR_VERSION > 8
+/*
+ * For Tcl 9 and later, all open 
+*/
+static const char *exp_post_init_script =
+	"rename ::open _exp_tcl_open\n"
+	"proc ::open {args} {\n"
+	"    set chan [_exp_tcl_open {*}$args]\n"
+	"    catch {fconfigure $chan -profile " EXP_CHAN_PROFILE "}\n"
+	"    return $chan\n"
+	"}\n";
+#endif
+
 int
 main(int argc, char *argv[])
 {
 	int rc = 0;
 	char buffer [30];
+	Tcl_Channel chan;
+#if TCL_MAJOR_VERSION > 8
+	int i;
+	int stdTypes[] = {TCL_STDIN, TCL_STDOUT, TCL_STDERR};
+	const char *stdNames[] = {"stdin", "stdout", "stderr"};
+#endif
 
 	Tcl_Interp *interp = Tcl_CreateInterp();
 	Tcl_FindExecutable(argv[0]);
@@ -36,7 +55,26 @@ main(int argc, char *argv[])
 	    (void) exit(1);
 	}
 
-	exp_parse_argv(interp,argc,argv);
+#if TCL_MAJOR_VERSION > 8
+	/*
+	 * Set standard channels to use the replace profile so we do not
+	 * error out on mismatched encodings.
+	 */
+	for (i = 0; i < (sizeof(stdTypes) / sizeof(stdTypes[0])); ++i) {
+		chan = Tcl_GetStdChannel(stdTypes[i]);
+		/* Ignore profile errors and keep going. */
+		if (chan != NULL) {
+			if (expSetChannelProfile(interp, chan) != TCL_OK) {
+				fprintf(stderr, "Expect init warning: failed to set profile on channel %s: %s\n", stdNames[i], Tcl_GetStringResult(interp));
+			}
+		}
+	}
+	if (Tcl_Eval(interp, exp_post_init_script) != TCL_OK) {
+		fprintf(stderr, "Expect init warning: %s\n", Tcl_GetStringResult(interp));
+	}
+	Tcl_ResetResult(interp);
+#endif
+	exp_parse_argv(interp, argc, argv);
 
 	/* become interactive if requested or "nothing to do" */
 	if (exp_interactive)

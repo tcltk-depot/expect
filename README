@@ -42,6 +42,19 @@ longer be compatible
 - Only the Tcl extension has been tested, not bindings to other languages
 with libexpect.
 
+Make a note of the following differences between 8.6 and 9.x extensions.
+
+- In 8.6, invalidly encoded channel data is interpreted as CP1252 encoded
+  bytes. By default, Tcl 9.x will raise an error in such cases. To prevent
+  layered applications (e.g. DejaGnu) from breaking from such errors, the
+  when built against Tcl 9, spawn id's and log files are configured to use
+  the "replace" profile which substitutes invalid bytes with an
+  encoding-specific replacement character (U+FFFD for Unicode encodings).
+  Additionally, the expect *program*, but not the *package*, built against
+  Tcl 9 configures the stdio channels and any channels created by the open
+  command to also use the replace profile. In applications like tclsh which
+  load the package, it is up to the application to do the same if desired.
+  
 The original README is below.
 
 ---
