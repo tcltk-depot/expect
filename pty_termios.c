@@ -9,6 +9,7 @@ would appreciate credit if you use this file or parts of it.
 
 #include <stdio.h>
 #include <signal.h>
+#include <string.h>
 
 extern char * expErrnoMsg    (int);
 
@@ -388,8 +389,8 @@ exp_init_pty()
 #define W_OK 02
 #endif
 
-static int ttyname_checked(int fd) {
-	const char *result;
+static char * ttyname_checked(int fd) {
+	char *result;
 	result= ttyname(fd);
 	if (!result) {
 		perror("expect: pty_termios: system configuration problem:"
