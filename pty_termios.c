@@ -388,6 +388,17 @@ exp_init_pty()
 #define W_OK 02
 #endif
 
+static int ttyname_checked(int fd) {
+	const char *result;
+	result= ttyname(fd);
+	if (!result) {
+		perror("expect: pty_termios: system configuration problem:"
+		       " ttyname() failed");
+		exit(-1);
+	}
+	return result;
+}
+
 int
 exp_getptymaster()
 {
@@ -474,7 +485,7 @@ exp_getptymaster()
 	master = open("/dev/ptc",O_RDWR);
 	if (master >= 0) {
 		/* never fails */
-		slave_name = ttyname(master);
+		slave_name = ttyname_checked(master);
 	}
 	exp_pty_slave_name = slave_name;
 	return(master);
@@ -495,7 +506,7 @@ exp_getptymaster()
 		close(slave);
 		return -1;
 	}
-	strcpy(slave_name, ttyname(slave));
+	strcpy(slave_name, ttyname_checked(slave));
 	exp_pty_slave_name = slave_name;
 	close(slave);
 	return master;
