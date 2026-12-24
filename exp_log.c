@@ -76,7 +76,7 @@ static void expDiagWriteCharsUni (Tcl_UniChar *str,int len);
  *
  * Output to channel (and log if channel is stdout or devtty)
  *
- * Returns: TCL_OK or TCL_ERROR;
+ * Returns: 0 on success, < 0 on error
  */
 
 int
@@ -85,11 +85,15 @@ expWriteBytesAndLogIfTtyU(
     Tcl_UniChar *buf,
     int lenChars)
 {
-    int wc = 0;
+    int wc;
     ThreadSpecificData *tsdPtr = TCL_TSD_INIT(&dataKey);
 
     if (esPtr->valid)
 	wc = expWriteCharsUni(esPtr,buf,lenChars);
+    else
+        wc = 0; /* Silence compiler warning on unitialized variable:
+                 * esPtr->valid is always TRUE, it is set to FALSE
+		 * only when the ExpState is being destroyed */
 
     if (tsdPtr->logChannel && ((esPtr->fdout == 1) || expDevttyIs(esPtr))) {
       Tcl_DString ds;

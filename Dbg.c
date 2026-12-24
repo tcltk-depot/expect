@@ -283,24 +283,29 @@ TclGetFrame2(
     result = 1;
     if (*string == '#') {
 	if (Tcl_GetInt(interp, string+1, &level) != TCL_OK) {
-	    return TCL_ERROR;
+	    return -1;
 	}
 	if (level < 0) {
 	    levelError:
 	    Tcl_AppendResult(interp, "bad level \"", string, "\"",
 		    (char *) NULL);
-	    return TCL_ERROR;
+	    return -1;
 	}
 	framePtr = origFramePtr; /* start search here */
 	
-    } else if (isdigit(*string)) {
-	if (Tcl_GetInt(interp, string, &level) != TCL_OK) {
-	    return TCL_ERROR;
+    } else {
+	if (isdigit(*string)) {
+	    if (Tcl_GetInt(interp, string, &level) != TCL_OK) {
+		return -1;
+	    }
+	} else {
+	    level = 1;
+	    result = 0;
 	}
 	if (dir == up) {
 		if (curFramePtr == 0) {
 			Tcl_SetResult(interp,already_at_top_level,TCL_STATIC);
-			return TCL_ERROR;
+			return -1;
 		}
 		level = curFramePtr->level - level;
 		framePtr = curFramePtr; /* start search here */
@@ -310,9 +315,6 @@ TclGetFrame2(
 		}
 		framePtr = origFramePtr; /* start search here */
 	}
-    } else {
-	level = curFramePtr->level - 1;
-	result = 0;
     }
 
     /*

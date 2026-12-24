@@ -417,11 +417,12 @@ intEcho(
 	offsetBytes = seenBytes;
     }
 
-    (void) expWriteCharsUni(esPtr,
-			    esPtr->input.buffer + offsetBytes,
-		   echoBytes);
-
-    esPtr->echoed = matchBytes + skipBytes - esPtr->printed;
+    if (echoBytes > 0) {
+	(void) expWriteCharsUni(esPtr,
+				esPtr->input.buffer + offsetBytes,
+				echoBytes);
+	esPtr->echoed = matchBytes + skipBytes - esPtr->printed;
+    }
 }
 
 /*
@@ -1362,9 +1363,10 @@ Exp_InteractObjCmd(
 	if (timeout_simple) {
 	    timeout = default_timeout;
 	} else {
-	    timeout = arbitrary_timeout;
+	    soonest_input = input_base;
+	    timeout = input_base->timeout_remaining;
 
-	    for (inp=input_base;inp;inp=inp->next) {
+	    for (inp=input_base->next;inp;inp=inp->next) {
 		if ((inp->timeout_remaining != EXP_TIME_INFINITY) &&
 			(inp->timeout_remaining <= timeout)) {
 		    soonest_input = inp;
@@ -1670,9 +1672,10 @@ got_action:
 		if (timeout_simple) {
 			timeout = default_timeout;
 		} else {
-			timeout = arbitrary_timeout;
+			soonest_input = input_base;
+			timeout = input_base->timeout_remaining;
 
-			for (inp=input_base;inp;inp=inp->next) {
+			for (inp=input_base->next;inp;inp=inp->next) {
 				if ((inp->timeout_remaining != EXP_TIME_INFINITY) &&
 				    (inp->timeout_remaining < timeout))
 					soonest_input = inp;
@@ -1900,9 +1903,10 @@ got_action:
 		if (timeout_simple) {
 			timeout = default_timeout;
 		} else {
-			timeout = arbitrary_timeout;
+			soonest_input = input_base;
+			timeout = input_base->timeout_remaining;
 
-			for (inp=input_base;inp;inp=inp->next) {
+			for (inp=input_base->next;inp;inp=inp->next) {
 				if ((inp->timeout_remaining != EXP_TIME_INFINITY) &&
 				    (inp->timeout_remaining < timeout))
 					soonest_input = inp;
