@@ -7,6 +7,9 @@ dollars.  Therefore it is public domain.  However, the author and NIST
 would appreciate credit if this program or parts of it are used.
 */
 
+#ifndef __EXP_COMMAND_H
+#define __EXP_COMMAND_H
+
 #ifdef HAVE_SYS_WAIT_H
   /* ISC doesn't def WNOHANG unless _POSIX_SOURCE is def'ed */
 # ifdef WNOHANG_REQUIRES_POSIX_SOURCE
@@ -100,11 +103,11 @@ typedef struct ExpState {
     char name[EXP_CHANNELNAMELEN+1]; /* expect and interact set variables
 				   to channel name, so for efficiency
 				   cache it here */
-    int fdin;		/* input fd */
-    int fdout;		/* output fd - usually the same as fdin, although
+    long fdin;		/* input fd - may be used for storing ClientData, a pointer */
+    long fdout;	/* output fd - usually the same as fdin, although
 			   may be different if channel opened by tcl::open */
     ExpOrigin* chan_orig;   /* If opened by someone else, i.e. tcl::open */
-    int fd_slave;	/* slave fd if "spawn -pty" used */
+    long fd_slave;	/* slave fd if "spawn -pty" used */
 
     /* this may go away if we find it is not needed */
     /* it might be needed by inherited channels */
@@ -222,8 +225,8 @@ EXTERN int		exp_trap_off (const char *);
 
 EXTERN void		exp_strftime(char *format, const struct tm *timeptr,Tcl_DString *dstring);
 
-#define exp_deleteProc (void (*)(void *))0
-#define exp_deleteObjProc (void (*)(void *))0
+#define exp_deleteProc	NULL
+#define exp_deleteObjProc NULL
 
 EXTERN int expect_key;
 EXTERN int exp_configure_count;	/* # of times descriptors have been closed */
@@ -242,6 +245,8 @@ EXTERN void		exp_init_trap (void);
 EXTERN void		exp_init_send (void);
 EXTERN void		exp_init_unit_random (void);
 EXTERN void		exp_init_sig (void);
+EXTERN void		exp_ecmd_remove_state_direct_and_indirect (
+				Tcl_Interp *interp,ExpState *esPtr);
 EXTERN void		expChannelInit (void);
 EXTERN int		expChannelCountGet (void);
 EXTERN int              expChannelStillAlive (ExpState *, char *);
@@ -338,6 +343,10 @@ EXTERN int		expStdinoutIs (ExpState *);
 EXTERN ExpState *	expStdinoutGet (void);
 EXTERN ExpState *	expDevttyGet (void);
 
+EXTERN int		Exp_StringCaseMatch (Tcl_UniChar *string,
+				int strlen, Tcl_UniChar *pattern,
+				int plen, int nocase, int *offset);
+
 /* generic functions that really should be provided by Tcl */
 #if 0 /* Redefined as macros. */
 EXTERN int		expSizeGet (ExpState *);
@@ -349,7 +358,9 @@ EXTERN int		expSizeZero (ExpState *);
 
 #define EXP_CMDINFO_CLOSE  "expect/cmdinfo/close"
 #define EXP_CMDINFO_RETURN "expect/cmdinfo/return"
-
+
+#endif /* __EXP_COMMAND_H */
+
 /*
  * Local Variables:
  * mode: c
@@ -357,3 +368,4 @@ EXTERN int		expSizeZero (ExpState *);
  * fill-column: 78
  * End:
  */
+

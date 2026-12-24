@@ -7,6 +7,9 @@ dollars.  Therefore it is public domain.  However, the author and NIST
 would appreciate credit if this program or parts of it are used.
 */
 
+#include <unistd.h>
+#include <sys/wait.h>
+
 #include "expect_cf.h"
 #include "exp_command.h"
 #include <stdio.h>
@@ -1755,6 +1758,7 @@ int exp_loguser = TRUE;		/* if TRUE, user sees interactions on stdout */
 #define sysreturn(x)	return(errno = x, -1)
 
 void exp_init_pty();
+void exp_init_tty();
 
 /*
    The following functions are linked from the Tcl library.  They

@@ -10,14 +10,18 @@ would appreciate credit if you use this file or parts of it.
 #include <stdio.h>
 #include <signal.h>
 #include <string.h>
-
-extern char * expErrnoMsg    (int);
+#include <pty.h>
+#include <utmp.h>
 
 #if defined(SIGCLD) && !defined(SIGCHLD)
 #define SIGCHLD SIGCLD
 #endif
 
 #include "expect_cf.h"
+#include <tcl.h>
+#include "expect.h"
+#include "exp_tty_in.h"
+#include "exp_int.h"  /* expErrnoMsg() prototype */
 
 /*
    The following functions are linked from the Tcl library.  They
@@ -110,12 +114,8 @@ with openpty which supports 4000 while ptmx supports 60. */
 
 #include "exp_win.h"
 
-#include "exp_tty_in.h"
 #include "exp_rename.h"
 #include "exp_pty.h"
-
-void expDiagLog();
-void expDiagLogPtr();
 
 #include <errno.h>
 /*extern char *sys_errlist[];*/

@@ -999,7 +999,7 @@ Exp_SpawnObjCmd(
 
 	    exp_slave_control(master,1);
 
-	    sprintf(value,"%d",esPtr->fd_slave);
+	    sprintf(value,"%ld",esPtr->fd_slave);
 	    Tcl_SetVar2(interp,SPAWN_OUT,"slave,fd",value,0);
 	}
 	Tcl_SetObjResult (interp, Tcl_NewIntObj (EXP_NOPID));

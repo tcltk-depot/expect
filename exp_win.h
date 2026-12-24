@@ -1,3 +1,5 @@
+#ifndef __EXP_WIN_H
+#define __EXP_WIN_H
 /* exp_win.h - window support
 
 Written by: Don Libes, NIST, 10/25/93
@@ -20,3 +22,5 @@ void  exp_win2_rows_set    (int fd, const char* rows);
 char* exp_win2_rows_get    (int fd);
 void  exp_win2_columns_set (int fd, const char* columns);
 char* exp_win2_columns_get (int fd);
+
+#endif /* __EXP_WIN_H */
