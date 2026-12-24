@@ -171,6 +171,7 @@ TCLSH_ENV	= TCL_LIBRARY=`@CYGPATH@ $(TCL_SRC_DIR)/library` \
 		  TCLLIBPATH="$(top_builddir)"
 TCLSH_PROG	= @TCLSH_PROG@
 TCLSH		= $(TCLSH_ENV) $(TCLSH_PROG)
+EXPECT		= $(TCLSH_ENV) expect
 SHARED_BUILD	= @SHARED_BUILD@
 
 INCLUDES	= @PKG_INCLUDES@ @TCL_INCLUDES@
@@ -270,10 +271,10 @@ shell: binaries libraries
 	@$(TCLSH) $(SCRIPT)
 
 expectshell: binaries libraries
-	@$(TCLSH_ENV) expect $(SCRIPT)
+	@$(EXPECT) $(SCRIPT)
 
 expecttest: binaries libraries
-	$(TCLSH_ENV) expect `@CYGPATH@ $(srcdir)/tests/all.tcl` $(TESTFLAGS)
+	$(EXPECT) `@CYGPATH@ $(srcdir)/tests/all.tcl` $(TESTFLAGS)
 
 gdb:
 	$(TCLSH_ENV) gdb $(TCLSH_PROG) $(SCRIPT)
