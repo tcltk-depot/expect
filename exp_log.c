@@ -373,7 +373,7 @@ expDiagChannelOpen(
 	Tcl_DStringAppend(&tsdPtr->diagFilename,filename,-1);
     }
 
-    tsdPtr->diagChannel = Tcl_OpenFileChannel(interp,newfilename,"a",0777);
+    tsdPtr->diagChannel = Tcl_OpenFileChannel(interp,newfilename,"a",0666);
     if (!tsdPtr->diagChannel) {
 	Tcl_DStringFree(&tsdPtr->diagFilename);
 	return TCL_ERROR;
