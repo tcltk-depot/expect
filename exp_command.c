@@ -349,6 +349,19 @@ exp_close(
     Tcl_Flush(esPtr->channel);
 
     /*
+     * Remove any notifier registration before closing the fd.  With the
+     * epoll notifier in Tcl 9, closing an fd that is still registered
+     * (e.g. after an expect timeout, or a dup()ed fd from spawn -open
+     * whose open file description is still held by a Tcl channel) leaves
+     * a stale epoll entry pointing to freed memory, causing a crash, and
+     * a later Tcl_DeleteFileHandler() may hit an unrelated reused fd.
+     */
+    if (esPtr->fg_armed) {
+	exp_event_disarm_fg(esPtr);
+    }
+    Tcl_DeleteFileHandler(esPtr->fdin);
+
+    /*
      * Ignore close errors from ptys.  Ptys on some systems return errors for
      * no evident reason.  Anyway, receiving an error upon pty-close doesn't
      * mean anything anyway as far as I know.  
@@ -2987,7 +3000,9 @@ Exp_WaitObjCmd(
 	int waited_on_forked_process = 0;
 
 	esPtr = expWaitOnAny();
-	if (!esPtr) {
+	if (esPtr) {
+	    strcpy(spawn_id,esPtr->name);
+	} else {
 	    /* if it's not a spawned process, maybe its a forked process */
 	    for (fp=forked_proc_base;fp;fp=fp->next) {
 		if (fp->link_status == not_in_use) continue;

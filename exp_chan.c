@@ -434,6 +434,10 @@ ExpWatchProc(
      * Tcl_CreateExpHandler with the channel pointer as the client data.
      */
 
+    /* fds of a closed spawn id are gone (and may have been reused) */
+    if (!esPtr->open) 
+	return;
+
     mask &= esPtr->validMask;
     if (mask) {
 	/*printf("  CreateFileHandler: %d (mask = %d)\r\n",esPtr->fdin,mask);*/
@@ -739,6 +743,9 @@ expCreateChannel(
     esPtr->validMask = mask | TCL_EXCEPTION;
     esPtr->fdin = fdin;
     esPtr->fdout = fdout;
+    /* must be set before the channel is created: ExpWatchProc checks it */
+    esPtr->open = TRUE;
+    esPtr->fg_armed = FALSE;
 
     /* set close-on-exec for everything but std channels */
     /* (system and stty commands need access to std channels) */
