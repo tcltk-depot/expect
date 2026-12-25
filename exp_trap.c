@@ -27,6 +27,7 @@ would appreciate credit if this program or parts of it are used.
 
 #include "tcl.h"
 
+#include "expect.h"
 #include "exp_rename.h"
 #include "exp_prog.h"
 #include "exp_command.h"

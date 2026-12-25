@@ -16,6 +16,7 @@
 #endif
 #include <ctype.h>
 
+#include "expect.h"
 #include "expect_comm.h"
 #include "exp_int.h"
 #include "exp_rename.h"

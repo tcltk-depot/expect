@@ -35,6 +35,7 @@ would appreciate credit if this program or parts of it are used.
 #include <setjmp.h>
 #include <sys/file.h>
 #include "tcl.h"
+#include "expect.h"
 #include "exp_int.h"
 #include "expect_comm.h"
 #include "exp_rename.h"

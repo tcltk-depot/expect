@@ -43,6 +43,7 @@ would appreciate credit if this program or parts of it are used.
 /*				objects to including varargs.h twice, just */
 /*				omit this one. */
 /*#include "string.h"		tclInt.h drags this in, too! */
+#include "expect.h"
 #include "tcldbg.h"
 
 #ifndef TRUE

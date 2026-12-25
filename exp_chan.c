@@ -31,6 +31,7 @@
 
 #include "string.h"
 
+#include "expect.h"
 #include "exp_rename.h"
 #include "exp_prog.h"
 #include "exp_command.h"

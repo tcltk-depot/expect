@@ -13,6 +13,7 @@ would appreciate credit if this program or parts of it are used.
 
 #include "expect_cf.h"
 #include "tcl.h"
+#include "expect.h"
 #include "exp_int.h"
 
 /* Proper forward declaration of internal function */
