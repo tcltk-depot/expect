@@ -92,6 +92,7 @@ int exp_window_size_set(
 #if defined(TIOCSSIZE) && !defined(TIOCSWINSZ)
 	return ioctl(fd,TIOCSSIZE,&winsize);
 #endif
+	return 0;
 }
 
 int exp_window_size_get(
@@ -158,6 +159,7 @@ int exp_win2_size_set(
 #if defined(TIOCSSIZE) && !defined(TIOCSWINSZ)
 	return ioctl(fd,TIOCSSIZE,&win2size);
 #endif
+	return 0;
 }
 
 int exp_win2_size_get(
@@ -169,6 +171,7 @@ int exp_win2_size_get(
 #if defined(TIOCGSIZE) && !defined(TIOCGWINSZ)
 	return ioctl(fd,TIOCGSIZE,&win2size);
 #endif
+	return 0;
 }
 
 void
