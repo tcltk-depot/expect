@@ -99,8 +99,19 @@ PKG_HEADERS	= @PKG_HEADERS@
 # configuration options) composed of the named objects.
 #========================================================================
 
-PKG_LIB_FILE	= @PKG_LIB_FILE@
+TCL_VERSION     = @TCL_VERSION@
+PKG_LIB8_FILE	= @PKG_LIB_FILE@
+PKG_LIB9_FILE	= $(subst lib,libtcl9,@PKG_LIB_FILE@)
+
+ifeq ($(patsubst 9.%,%,$(TCL_VERSION)),$(TCL_VERSION))
+PKG_LIB_FILE	= $(PKG_LIB8_FILE)
 PKG_STUB_LIB_FILE = @PKG_STUB_LIB_FILE@
+EXP_BUILD_LIB_SPEC = @EXP_BUILD_LIB_SPEC@
+else
+PKG_LIB_FILE	= $(PKG_LIB9_FILE)
+PKG_STUB_LIB_FILE = $(subst lib,libtcl9,@PKG_STUB_LIB_FILE@)
+EXP_BUILD_LIB_SPEC = $(subst -l,-ltcl9,@EXP_BUILD_LIB_SPEC@)
+endif
 
 lib_BINARIES	= $(PKG_LIB_FILE)
 bin_BINARIES	= expect
@@ -333,10 +344,18 @@ pkgIndex.tcl:
 	( echo pkg_mkIndex . $(PKG_LIB_FILE) \; exit; ) | $(TCLSH)
 
 pkgIndex.tcl-hand:
-	(echo 'if {![package vsatisfies [package provide Tcl] @TCL_VERSION@]} {return}' ; \
-	 echo 'package ifneeded Expect $(PACKAGE_VERSION) \
-	    [list load [file join $$dir $(PKG_LIB_FILE) ]]'\
+	(echo 'if {![package vsatisfies [package provide Tcl] 8.6 9]} {return}'\
 	) > pkgIndex.tcl
+	(echo 'if {[package vsatisfies [package provide Tcl] 9]} {'\
+ 	) >> pkgIndex.tcl
+	(echo '    package ifneeded Expect $(PACKAGE_VERSION) \
+	    [list load [file join $$dir $(PKG_LIB9_FILE)]]'\
+	) >> pkgIndex.tcl
+	(echo '} else {') >> pkgIndex.tcl
+	(echo '    package ifneeded Expect $(PACKAGE_VERSION) \
+	    [list load [file join $$dir $(PKG_LIB8_FILE)]]'\
+	) >> pkgIndex.tcl
+	(echo '}') >> pkgIndex.tcl
 
 #========================================================================
 # Distribution creation
@@ -396,7 +415,7 @@ expect:	exp_main_exp.o $(PKG_LIB_FILE)
 		@CFLAGS@ \
 		@LDFLAGS_DEFAULT@ \
 		-o expect exp_main_exp.o \
-		@EXP_BUILD_LIB_SPEC@ \
+		$(EXP_BUILD_LIB_SPEC) \
 		@TCL_LIB_SPEC@ \
 		@TCL_DL_LIBS@ @PKG_LIBS@ @MATH_LIBS@ \
 		@TCL_CC_SEARCH_FLAGS@ \

@@ -384,7 +384,7 @@ expDiagChannelOpen(
     }
     Tcl_RegisterChannel(interp,tsdPtr->diagChannel);
     Tcl_SetChannelOption(interp,tsdPtr->diagChannel,"-buffering","none");
-    expSetChannelProfile(interp,tsdPtr->diagChannel);
+    (void) expSetChannelProfile(interp,tsdPtr->diagChannel);
     return TCL_OK;
 }
 

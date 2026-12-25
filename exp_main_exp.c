@@ -35,8 +35,8 @@ main(int argc, char *argv[])
 {
 	int rc = 0;
 	char buffer [30];
-	Tcl_Channel chan;
 #if TCL_MAJOR_VERSION > 8
+	Tcl_Channel chan;
 	int i;
 	int stdTypes[] = {TCL_STDIN, TCL_STDOUT, TCL_STDERR};
 	const char *stdNames[] = {"stdin", "stdout", "stderr"};
