@@ -10,8 +10,14 @@ would appreciate credit if you use this file or parts of it.
 #include <stdio.h>
 #include <signal.h>
 #include <string.h>
-#include <pty.h>
+#if defined(__APPLE__) && defined(__MACH__)
+# include <util.h>
+#elif defined(HAVE_OPENPTY) || defined(__linux__)
+# include <pty.h>
 #include <utmp.h>
+#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
+# include <libutil.h>
+#endif
 
 #if defined(SIGCLD) && !defined(SIGCHLD)
 #define SIGCHLD SIGCLD
