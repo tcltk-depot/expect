@@ -324,7 +324,7 @@ Exp_TrapObjCmd(
 	Tcl_Obj **list;	/* list of signals */
 	char *arg;
 	int len;	/* length of action */
-	int i;
+	Tcl_Size i;
 	int show_name = FALSE;	/* if user asked for current sig by name */
 	int show_number = FALSE;/* if user asked for current sig by number */
 	int show_max = FALSE;	/* if user asked for NSIG-1 */

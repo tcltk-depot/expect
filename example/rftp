@@ -304,7 +304,7 @@ proc final_msg {} {
     send_user "ftp> "
 }
 
-if {[file readable ~/.rftprc]} {source ~/.rftprc}
+if {[file readable $::env(HOME)/.rftprc]} {source $::env(HOME)/.rftprc}
 set first_time 1
 
 if {$argc>1} {

@@ -135,9 +135,7 @@ i_read(
 }
 
 static RETSIGTYPE (*oldAlarmHandler)(int);
-#ifndef O_NOCTTY
-static RETSIGTYPE (*oldHupHandler)();
-#endif
+static RETSIGTYPE (*oldHupHandler)(int);
 static time_t current_time;	/* time when testing began */
 
 /* if TRUE, begin testing, else end testing */

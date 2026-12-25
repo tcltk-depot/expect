@@ -174,7 +174,7 @@ large numbers of xterms.
     set yPos 0
     set xPos 0
 
-    trace variable xtermArgs r traceArgs
+    trace add variable xtermArgs read traceArgs
 
     proc traceArgs {args} {
         global xPos yPos

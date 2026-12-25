@@ -67,25 +67,25 @@ static int		ExpThreadActionProc (ClientData instanceData,
 Tcl_ChannelType expChannelType = {
     "exp",				/* Type name. */
     (Tcl_ChannelTypeVersion)TCL_CHANNEL_VERSION_5,	/* Version. */
-    #if TCL_MAJOR_VERSION < 9
-    ExpCloseProc,			 /* Close proc. */
+#if TCL_MAJOR_VERSION < 9
+    ExpCloseProc,		/* Close proc. */
 #else
     NULL,
 #endif
-    ExpInputProc,			/* Input proc. */
-    ExpOutputProc,			/* Output proc. */
-    NULL,				/* Seek. */
+    ExpInputProc,		/* Input proc. */
+    ExpOutputProc,		/* Output proc. */
+    NULL,			/* Seek proc. */
     NULL,
     NULL,
-    ExpWatchProc,			/* Initialize notifier. */
-    ExpGetHandleProc,			/* Get OS handles out of channel. */
-    ExpClose2Proc,			 /* Close proc. */
-    ExpBlockModeProc,			/* Set blocking/nonblocking mode.*/
-    NULL, /* FlushProc. Must be NULL as per Tcl docs */
-    NULL, /* HandlerProc. Only valid for stacked channels */
-    NULL, /* WideSeekProc. */
-    NULL, /* ThreadActionProc. */
-    NULL, /* TruncateProc. */
+    ExpWatchProc,		/* Initialize notifier. */
+    ExpGetHandleProc,		/* Get OS handles out of channel. */
+    ExpClose2Proc,		/* Close2 proc. */
+    ExpBlockModeProc,		/* Set blocking/nonblocking mode.*/
+    NULL,			/* FlushProc. Must be NULL per Tcl docs */
+    NULL,			/* HandlerProc. Only for stacked channels */
+    NULL,			/* WideSeekProc. */
+    NULL,			/* ThreadActionProc. */
+    NULL,			/* TruncateProc. */
 };
 
 typedef struct ThreadSpecificData {

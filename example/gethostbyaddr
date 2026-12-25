@@ -48,7 +48,7 @@ proc usage {} {
 	exit
 }
 
-if {[file readable ~/.gethostbyaddr]} {source ~/.gethostbyaddr}
+if {[file readable $::env(HOME)/.gethostbyaddr]} {source $::env(HOME)/.gethostbyaddr}
 
 while {[llength $argv]>0} {
 	set flag [lindex $argv 0]

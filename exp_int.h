@@ -48,6 +48,7 @@ void	expDiagLogPtrStr    (char *,char *);
 void	expDiagLogPtrStrStr (char *,char *,char *);
 void	expErrnoMsgSet      (const char * (*) (int));
 const char *expErrnoMsg     (int);
+const char *expCook         (const char *s, Tcl_Size *len);
 
 int	expListGetElements  (Tcl_Interp *interp, Tcl_Obj *objPtr,
 			        int *objcPtr, Tcl_Obj ***objvPtr);

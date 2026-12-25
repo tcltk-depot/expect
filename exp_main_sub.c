@@ -46,8 +46,8 @@
 #define EXECSCRIPTDIR	"example/"
 #endif
 char exp_version[] = PACKAGE_VERSION;
-#define NEED_TCL_MAJOR		7
-#define NEED_TCL_MINOR		5
+#define NEED_TCL_MAJOR		8
+#define NEED_TCL_MINOR		6
 
 const char *exp_argv0 = "this program";	/* default program name */
 void (*exp_app_exit)(Tcl_Interp *) = 0;
@@ -259,7 +259,7 @@ handle_eval_error(
 	/* no \n at end, since ccmd will already have one. */
 	/* Actually, this is not true if command is last in */
 	/* file and has no newline after it, oh well */
-	expErrorLogU(exp_cook(msg,NULL));
+	expErrorLogU(expCook(msg,NULL));
 	expErrorLogU("\r\n");
 }
 
@@ -400,7 +400,7 @@ exp_interpreter(
 	    case TCL_OK:
 	        str = Tcl_GetStringResult(interp);
 		if (*str != 0) {
-		    expStdoutLogU(exp_cook(str,NULL),1);
+		    expStdoutLogU(expCook(str,NULL),1);
 		    expStdoutLogU("\r\n",1);
 		}
 		continue;
@@ -549,7 +549,7 @@ Expect_Init(
       return TCL_ERROR;
     }
 #else
-    if (Tcl_InitStubs(interp, "8.6-", 0) == NULL) {
+    if (Tcl_InitStubs(interp, TCL_VERSION, 0) == NULL) {
       return TCL_ERROR;
     }
 #endif
@@ -726,7 +726,7 @@ exp_parse_argv(
 			exp_cmdlinecmds = TRUE;
 			rc = Tcl_Eval(interp,optarg);
 			if (rc != TCL_OK) {
-			    expErrorLogU(exp_cook(Tcl_GetVar(interp,"errorInfo",TCL_GLOBAL_ONLY),NULL));
+			    expErrorLogU(expCook(Tcl_GetVar(interp,"errorInfo",TCL_GLOBAL_ONLY),NULL));
 			    expErrorLogU("\r\n");
 			}
 			break;

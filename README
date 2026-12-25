@@ -36,7 +36,9 @@ For older releases, see the following repositories:
 
 Following caveats apply:
 
-- due to changes related to ANSI C standard, the C API may *possibly* no
+- ANSI C is mandated. Compatibility macros like CONST, CONST86 etc.
+have been removed.
+- Due to changes related to ANSI C standard, the C API may *possibly* no
 longer be compatible
 - Only Linux distributions have been tested.
 - Only the Tcl extension has been tested, not bindings to other languages

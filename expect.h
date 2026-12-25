@@ -11,6 +11,10 @@ would appreciate credit if this program or parts of it are used.
 #ifndef _EXPECT_H
 #define _EXPECT_H
 
+#ifndef __STDC__
+#error Expect expects ANSI C support.
+#endif
+
 #include <stdio.h>
 #include <setjmp.h>
 
@@ -87,27 +91,10 @@ would appreciate credit if this program or parts of it are used.
  */
 
 #define VERBATIM(x) x
-#ifdef _MSC_VER
-# define STRINGIFY(x) STRINGIFY1(x)
-# define STRINGIFY1(x) #x
-# define JOIN(a,b) JOIN1(a,b)
-# define JOIN1(a,b) a##b
-#else
-# ifdef RESOURCE_INCLUDED
-#  define STRINGIFY(x) STRINGIFY1(x)
-#  define STRINGIFY1(x) #x
-#  define JOIN(a,b) JOIN1(a,b)
-#  define JOIN1(a,b) a##b
-# else
-#  ifdef __STDC__
-#   define STRINGIFY(x) #x
-#   define JOIN(a,b) a##b
-#  else
-#   define STRINGIFY(x) "x"
-#   define JOIN(a,b) VERBATIM(a)VERBATIM(b)
-#  endif
-# endif
-#endif
+#define STRINGIFY(x) STRINGIFY1(x)
+#define STRINGIFY1(x) #x
+#define JOIN(a,b) JOIN1(a,b)
+#define JOIN1(a,b) a##b
 
 /* 
  * A special definition used to allow this header file to be included 
@@ -132,6 +119,7 @@ would appreciate credit if this program or parts of it are used.
  * initializes the va_list data structure and returns the first argument.
  */
 
+#ifndef TCL_VARARGS
 #if defined(__STDC__) || defined(HAS_STDARG)
 #   include <stdarg.h>
 
@@ -150,6 +138,7 @@ would appreciate credit if this program or parts of it are used.
 #   endif
 #   define TCL_VARARGS_START(type, name, list) \
 	(va_start(list), va_arg(list, type))
+#endif
 #endif
 
 /*
@@ -198,22 +187,6 @@ would appreciate credit if this program or parts of it are used.
 # else
 #  define TCL_STORAGE_CLASS DLLIMPORT
 # endif
-#endif
-
-/*
- * Definitions that allow this header file to be used either with or
- * without ANSI C features like function prototypes.  */
-
-#undef _ANSI_ARGS_
-#undef CONST
-
-#if ((defined(__STDC__) || defined(SABER)) && !defined(NO_PROTOTYPE)) || defined(__cplusplus) || defined(USE_PROTOTYPE)
-#   define _USING_PROTOTYPES_ 1
-#   define _ANSI_ARGS_(x)	x
-#   define CONST const
-#else
-#   define _ANSI_ARGS_(x)	()
-#   define CONST
 #endif
 
 #ifdef __cplusplus

@@ -324,21 +324,21 @@ exp_eval_with_one_arg(
 	    for (tokenPtr = parse.tokenPtr; numWords > 0;
 		 numWords--, tokenPtr += (tokenPtr->numComponents + 1)) {
 		/* FUTURE: Save token information, do substitution later */
-		int r = Tcl_EvalTokensStandard(interp, tokenPtr+1,
-			tokenPtr->numComponents); 
-		Tcl_Obj* w = (r == TCL_OK) ? Tcl_GetObjResult(interp) : NULL;
+		if (Tcl_EvalTokensStandard(interp, tokenPtr+1,
+			tokenPtr->numComponents) != TCL_OK) {
+		    Tcl_DecrRefCount (res);
+		    res = NULL;
+		    goto done;
+		}
+		Tcl_Obj *w = Tcl_GetObjResult(interp);
 		/*
 		 * Tcl_GetObjResult does NOT increment ref count of returned
 		 * Tcl_Obj so do NOT decrement it below! Bug #9.
 		 */
-
-		if (w == NULL) {
-		    Tcl_DecrRefCount (res);
-		    res = NULL;
-		    goto done;
-
-		}
-		Tcl_ListObjAppendElement (interp, res, w);
+		Tcl_IncrRefCount(w);
+		Tcl_ResetResult(interp);
+		Tcl_ListObjAppendElement(interp, res, w);
+		Tcl_DecrRefCount(w);
 	    }
 	}
 
@@ -2968,6 +2968,8 @@ process_di (
 	    esPtr = expStateFromChannelName(interp,chan,0,0,0,(char*)cmd);
 	}
 	if (!esPtr) return(TCL_ERROR);
+    } else {
+        esPtr = NULL; /* if def is TRUE then esPtr never dereferences */
     }
 
     *at = i;

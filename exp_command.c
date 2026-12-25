@@ -1992,9 +1992,9 @@ Exp_SendObjCmd(
     int want_cooked = TRUE;
     const char *string = "";	/* string to send */
     Tcl_Size len = -1;		/* length of string to send */
-    int zeros;		/* count of how many ascii zeros to send */
+    int zeros; /* count of how many ascii zeros to send */
 
-    char *chanName = 0;
+	char *chanName = 0;
     struct exp_state_list *state_list;
     struct exp_i *i;
     int j;
@@ -2127,7 +2127,7 @@ Exp_SendObjCmd(
 	    rc = TCL_ERROR;
 	    goto finish;
 	}
-	if (want_cooked) string = exp_cook(string,&len);
+	if (want_cooked) string = expCook(string,&len);
 
 	switch (send_style) {
 	    case SEND_STYLE_PLAIN:
@@ -3529,10 +3529,10 @@ exp_create_commands(
 			Tcl_FindHashEntry(&currNsPtr->cmdTable,c->name))) {
 	    if (c->objproc)
 		Tcl_CreateObjCommand(interp,c->name,
-			c->objproc,c->data,exp_deleteObjProc);
+			c->objproc,c->data,NULL);
 	    else
 		Tcl_CreateCommand(interp,c->name,c->proc,
-			c->data,exp_deleteProc);
+			c->data,NULL);
 	}
 	if (!(c->name[0] == 'e' &&
 			c->name[1] == 'x' &&
@@ -3541,10 +3541,10 @@ exp_create_commands(
 	    sprintf(cmdnamebuf,"exp_%s",c->name);
 	    if (c->objproc)
 		Tcl_CreateObjCommand(interp,cmdnamebuf,c->objproc,c->data,
-			exp_deleteObjProc);
+			NULL);
 	    else
 		Tcl_CreateCommand(interp,cmdnamebuf,c->proc,
-			c->data,exp_deleteProc);
+			c->data,NULL);
 	}
     }
 }

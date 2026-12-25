@@ -225,9 +225,6 @@ EXTERN int		exp_trap_off (const char *);
 
 EXTERN void		exp_strftime(char *format, const struct tm *timeptr,Tcl_DString *dstring);
 
-#define exp_deleteProc	NULL
-#define exp_deleteObjProc NULL
-
 EXTERN int expect_key;
 EXTERN int exp_configure_count;	/* # of times descriptors have been closed */
 				/* or indirect lists have been changed */

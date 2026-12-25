@@ -109,7 +109,8 @@ exp_retoglob (
  * NOTE: "lit" must be an array of Tcl_UniChar, not a string literal with
  * terminating nul.
  */
-#define MATCH(lit) ((strlen >= (sizeof (lit)/sizeof (Tcl_UniChar))) && (0 == memcmp (str,(lit),sizeof(lit))))
+#define MATCH(lit) ((strlen >= (sizeof(lit) / sizeof(Tcl_UniChar))) && \
+	(0 == memcmp(str, (lit), sizeof(lit))))
 #define MATCHC(c) (strlen && (*str == (c)))
 #define PUSHPAREN {*nextp++ = nexto;}
 #define UNEMIT {nexto -= lastsz; lastsz = -1;}

@@ -282,11 +282,11 @@ exp_tty_break(
 /* Return must be const char * since s passed in may be const */
 /* TODO - not all callers free memory that may be allocated by exp_cook */
 const char *
-exp_cook(
+expCook(
     const char *s,
     Tcl_Size *len)	/* current and new length of s */
 {
-	static int destlen = 0;
+	static Tcl_Size destlen = 0;
 	static char *dest = 0;
 	char *d;		/* ptr into dest */
 	size_t need;
@@ -314,6 +314,17 @@ exp_cook(
 	*d = '\0';
 	if (len) *len = d-dest;
 	return(dest);
+}
+
+const char *
+exp_cook(
+    const char *s,
+    int *lenPtr)	/* current and new length of s */
+{
+	Tcl_Size len = *lenPtr;
+	const char *cooked = expCook(s, &len);
+	*lenPtr = (int)len;  /* TODO - overflow check and panic? */
+	return cooked;
 }
 
 static int		/* returns TCL_whatever */
