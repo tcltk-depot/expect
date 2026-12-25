@@ -14,6 +14,10 @@
 #include "expect.h"
 #include <tcl.h>
 
+#ifdef __CYGWIN__
+#include <sys/ioctl.h>
+#endif
+
 #ifdef __MACHTEN__
 #include "sys/types.h"
 #endif

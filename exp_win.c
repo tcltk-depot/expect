@@ -43,7 +43,7 @@ conflicts with sys/ioctl.h
 /* Sigh.  On AIX 2.3, termios.h exists but does not define TIOCGWINSZ */
 /* Instead, it has to come from ioctl.h.  However, As I said above, this */
 /* can't be cavalierly included on all machines, even when it exists. */
-#if defined(HAVE_TERMIOS) && !defined(HAVE_TIOCGWINSZ_IN_TERMIOS_H)
+#if defined(HAVE_TERMIOS) && (!defined(HAVE_TIOCGWINSZ_IN_TERMIOS_H) || defined(__CYGWIN__))
 #  include <sys/ioctl.h>
 #endif
 
