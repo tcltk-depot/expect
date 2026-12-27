@@ -101,7 +101,7 @@ PKG_HEADERS	= @PKG_HEADERS@
 
 TCL_VERSION     = @TCL_VERSION@
 PKG_LIB8_FILE	= @PKG_LIB_FILE@
-PKG_LIB9_FILE	= $(subst lib,libtcl9,@PKG_LIB_FILE@)
+PKG_LIB9_FILE	= $(subst libexpect,libtcl9expect,@PKG_LIB_FILE@)
 
 ifeq ($(patsubst 9.%,%,$(TCL_VERSION)),$(TCL_VERSION))
 PKG_LIB_FILE	= $(PKG_LIB8_FILE)
@@ -109,7 +109,7 @@ PKG_STUB_LIB_FILE = @PKG_STUB_LIB_FILE@
 EXP_BUILD_LIB_SPEC = @EXP_BUILD_LIB_SPEC@
 else
 PKG_LIB_FILE	= $(PKG_LIB9_FILE)
-PKG_STUB_LIB_FILE = $(subst lib,libtcl9,@PKG_STUB_LIB_FILE@)
+PKG_STUB_LIB_FILE = $(subst libexpect,libtcl9expect,@PKG_STUB_LIB_FILE@)
 EXP_BUILD_LIB_SPEC = $(subst -l,-ltcl9,@EXP_BUILD_LIB_SPEC@)
 endif
 
@@ -347,7 +347,7 @@ pkgIndex.tcl-hand:
 	(echo 'if {![package vsatisfies [package provide Tcl] 8.6 9]} {return}'\
 	) > pkgIndex.tcl
 	(echo 'if {[package vsatisfies [package provide Tcl] 9]} {'\
- 	) >> pkgIndex.tcl
+	) >> pkgIndex.tcl
 	(echo '    package ifneeded Expect $(PACKAGE_VERSION) \
 	    [list load [file join $$dir $(PKG_LIB9_FILE)]]'\
 	) >> pkgIndex.tcl
