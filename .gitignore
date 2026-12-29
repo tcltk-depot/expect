@@ -2,3 +2,5 @@ build/
 patches/
 autom4te.cache/
 *.patch
+*.orig
+*.rej
