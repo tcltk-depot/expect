@@ -12,6 +12,11 @@ package require Expect
 #
 # Encrypt or decrypts the current directory or named directory if given.
 
+if {![file exists /usr/bin/crypt]} {
+    puts "This example requires the mcrypt package."
+    exit
+}
+
 if {[llength $argv] > 0} {
     cd $argv
 }
