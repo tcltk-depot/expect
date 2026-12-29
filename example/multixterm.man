@@ -32,35 +32,35 @@ This provides support for programs such as emacs.
 .SH ARGUMENTS
 .RS
 .TP 4
--xa
+\-xa
 The optional \-xa argument indicates arguments to pass to
 xterm.
 
 .TP
--xc
+\-xc
 The optional \-xc argument indicates a command to be run in
 each named xterm (see \-xn).  With no \-xc argument, the command
 is the current shell.
 
 .TP 4
--xd
+\-xd
 The optional \-xd argument indicates a directory to search for
 files that will appear in the Files menu.  By default, the
 directory is: ~/lib/multixterm
 
 .TP 4
--xf
+\-xf
 The optional \-xf argument indicates a file to be read at
 startup.  See FILES below for more info.
 
 .TP 4
--xn
+\-xn
 The optional \-xn argument indicates a name for each xterm.
 This name will also be substituted for any %n in the command
 argument (see \-xc).
 
 .TP 4
--xv
+\-xv
 The optional \-xv flag puts multixterm into a verbose mode
 where it will describe some of the things it is doing
 internally.  The verbose output is not intended to be
@@ -92,7 +92,7 @@ Command files may be used to drive or initialize multixterm.
 The File menu may be used to invoke other files.  If files
 exist in the command file directory (see \-xd above), they will
 appear in the File menu.  Files may also be loaded by using
-File->Open.  Any filename is acceptable but the File->Open
+File\(->Open.  Any filename is acceptable but the File\(->Open
 browser defaults to files with a .mxt suffix.
 
 Files are written in Tcl and may change any variables or
@@ -178,7 +178,7 @@ large numbers of xterms.
 
     proc traceArgs {args} {
         global xPos yPos
-        set ::xtermArgs "-geometry 80x12+$xPos+$yPos \-font 6x10"
+        set ::xtermArgs "\-geometry 80x12+$xPos+$yPos \-font 6x10"
         if {$xPos} {
             set xPos 0
             incr yPos 145
@@ -199,7 +199,7 @@ horizontally:
 
     set xPos 0
     foreach name {bud dexter hotdog} {
-        set ::xtermArgs "-geometry 80x12+$xPos+0 \-font 6x10"
+        set ::xtermArgs "\-geometry 80x12+$xPos+0 \-font 6x10"
         set ::xtermNames $name
         xtermStartAll
         incr xPos 300
@@ -251,13 +251,13 @@ process behind each xterm has the correct size.  For example, if you
 create or set the xterm to a size, you may have to send an explicit
 stty command with the correct size to the spawned process(es).
 Alternatively, you can add the correct size argument when an xterm is
-created (i.e., "-geometry 80x20").
+created (i.e., "\-geometry 80x20").
 
 Multixterm can only control new xterms that multixterm itself has
 started.
 
 As a convenience, the File menu shows a limited number of
-files.  To show all the files, use File->Open.
+files.  To show all the files, use File\(->Open.
 
 .SH FILES
 $DOTDIR/.multixtermrc   initial command file

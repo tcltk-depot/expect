@@ -8,7 +8,6 @@ xkibitz \- allow multiple people to interact in an xterm
 ] [
 .I program program-args...
 ]
-.br
 .SH INTRODUCTION
 .B xkibitz
 allows users in separate xterms to share one shell (or any program
@@ -38,6 +37,7 @@ If you want to have a large number of people do an on-line code
 walk-through, you can sit two in front of each workstation, and then
 connect them all together while you everyone looks at code together
 in the editor.
+.RE
 .SH USAGE
 To start
 .BR xkibitz ,
@@ -57,7 +57,7 @@ a tag \- a small integer which can be used to reference the display.
 
 To show the current tags and displays, enter "=".
 
-To drop a display, enter "- tag" where tag is the display's tag
+To drop a display, enter "\- tag" where tag is the display's tag
 according to the "=" command.
 
 To return to the shared shell, enter "return".  Then the keystrokes of
@@ -84,11 +84,11 @@ suspend or restart
 .BR xkibitz .
 
 Various processes
-can produce various effects.  For example, you can emulate a multi-way write(1)
+can produce various effects.  For example, you can emulate a multi-way
+.BR write (1)
 session with the command:
 
 	xkibitz sleep 1000000
-.PP
 .SH ARGUMENTS
 .B xkibitz
 understands a few special arguments
@@ -107,7 +107,7 @@ adds a display much like the "+" command.  Multiple \-display flags
 can be given.  For example, to start up xkibitz with three additional
 displays:
 
-	xkibitz -display mercury -display fox -display dragon:1.0
+	xkibitz \-display mercury \-display fox \-display dragon:1.0
 
 .SH CAVEATS
 Due to limitations in both X and UNIX, resize propagation is weak.
@@ -138,18 +138,18 @@ For example, to create xterms
 with a scrollbar and a green pointer cursor:
 .nf
 
-	XKIBITZ_XTERM_ARGS="-sb -ms green"
+	XKIBITZ_XTERM_ARGS="\-sb \-ms green"
 	export XKIBITZ_XTERM_ARGS
 
 .fi
-(this is for the Bourne shell - use whatever syntax is appropriate for your
+(this is for the Bourne shell \(en use whatever syntax is appropriate for your
 favorite shell). Any option can be given that is valid for the 
 .B xterm
 command, with the exception of
-.BR -display ,
-.B -geometry
+.BR \-display ,
+.B \-geometry
 and
-.BI -S
+.BI \-S
 as those are set by
 .BR xkibitz .
 .SH SEE ALSO
@@ -165,6 +165,6 @@ O'Reilly and Associates, January 1995.
 .I
 "kibitz \- Connecting Multiple Interactive Programs Together", \fRby Don Libes,
 Software \- Practice & Experience, John Wiley & Sons, West Sussex, England,
-Vol. 23, No. 5, May, 1993.
+Vol.\& 23, No.\& 5, May, 1993.
 .SH AUTHOR
 Don Libes, National Institute of Standards and Technology

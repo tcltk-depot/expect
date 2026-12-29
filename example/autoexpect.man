@@ -9,7 +9,6 @@ autoexpect \- generate an Expect script from watching a session
 [
 .I program args...
 ]
-.br
 .SH INTRODUCTION
 
 autoexpect watches you interacting with another program and creates an
@@ -47,14 +46,14 @@ resulting Expect script in the file "nist".
 .fi
 It is important to understand that
 autoexpect does not guarantee a working script because it necessarily
-has to guess about certain things \- and occasionally it guesses wrong.
+has to guess about certain things \(en and occasionally it guesses wrong.
 However, it is usually very easy to identify and fix these problems.
 The typical problems are:
 .RS
 .TP 4
 \(bu
 Timing.  A surprisingly large number of programs (rn, ksh, zsh,
-telnet, etc.) and devices (e.g., modems) ignore keystrokes that arrive
+telnet, etc.\&) and devices (e.g., modems) ignore keystrokes that arrive
 "too quickly" after prompts.  If you find your new script hanging up
 at one spot, try adding a short sleep just before the previous send.
 
@@ -86,7 +85,7 @@ mode.
 The \-C flag defines a key to toggle conservative mode.  
 The following example starts autoexpect (in non-conservative
 mode) with ^L as the toggle.  (Note that the ^L is
-entered literally - i.e., enter a real control-L).
+entered literally \(en i.e., enter a real control-L).
 .nf
 
 	autoexpect \-C ^L
@@ -148,7 +147,7 @@ The following example starts autoexpect in prompt mode.
 .fi
 The \-P flag defines a key to toggle prompt mode.  The following
 example starts autoexpect (in non-prompt mode) with ^P as the toggle.
-Note that the ^P is entered literally - i.e., enter a real control-P.
+Note that the ^P is entered literally \(en i.e., enter a real control-P.
 .nf
 
 	autoexpect \-P ^P
@@ -160,6 +159,7 @@ The following example starts autoexpect in prompt mode with ^P as the toggle.
 	autoexpect \-p \-P ^P
 
 .fi
+.RE
 .SH OTHER FLAGS
 The
 .B \-quiet

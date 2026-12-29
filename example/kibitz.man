@@ -42,6 +42,7 @@ save the entire conversation, or even edit it while in progress.
 People can team up on games, document editing, or other cooperative
 tasks where each person has strengths and weaknesses that complement one
 another.
+.RE
 .SH USAGE
 To start
 .BR kibitz ,
@@ -84,7 +85,8 @@ suspend or restart
 .BR kibitz .
 
 Various processes
-can provide various effects.  For example, you can emulate a two-way write(1)
+can provide various effects.  For example, you can emulate a two-way
+.BR write (1)
 session with the command:
 
 	kibitz user2 sleep 1000000
@@ -129,7 +131,7 @@ to use
 .I username
 for the remote login (e.g. if your account on the remote computer has a 
 different username). If the
-.B -proxy
+.B \-proxy
 flag is not given,
 .B kibitz
 tries to determine your current username by (in that order) inspecting the
@@ -139,9 +141,9 @@ and
 .BR logname .
 
 The arguments
-.B -noescape
+.B \-noescape
 and
-.B -escape
+.B \-escape
 can also be given by user2 when prompted to run
 .BR kibitz .
 
@@ -174,7 +176,7 @@ If this assumption is incorrect, graphical programs may display oddly.
 handles character graphics, but cannot handle bitmapped graphics.  Thus,
 .nf
 
-	% xterm -e kibitz    will work
+	% xterm \-e kibitz    will work
 	% kibitz xterm       will not work
 
 .fi
@@ -199,11 +201,12 @@ needs to distinguish your prompt from other things that may precede it
 during login.
 (Ideally, the end of it is preferred but any part should suffice.)
 If you have an unusual prompt,
-set the environment variable EXPECT_PROMPT to an egrep(1)-style
+set the environment variable EXPECT_PROMPT to an
+.BR egrep (1)-style
 regular expression.
 Brackets should be preceded with one backslash in ranges,
 and three backslashes for literal brackets.
-The default prompt r.e. is "($|%|#)\ ".
+The default prompt r.e.\& is "($|%|#)\ ".
 
 .B kibitz
 requires the
@@ -241,7 +244,7 @@ If the environment variables USER or LOGNAME are defined, they are used to
 determine the current user name for a
 .B kibitz
 to a remote computer. See description of the
-.B -proxy
+.B \-proxy
 option in ARGUMENTS above.
 .SH SEE ALSO
 .BR Tcl (3),
@@ -256,7 +259,7 @@ O'Reilly and Associates, January 1995.
 .I
 "Kibitz \- Connecting Multiple Interactive Programs Together", \fRby Don Libes,
 Software \- Practice & Experience, John Wiley & Sons, West Sussex, England,
-Vol. 23, No. 5, May, 1993.
+Vol.\& 23, No.\& 5, May, 1993.
 .SH AUTHOR
 Don Libes, National Institute of Standards and Technology
 

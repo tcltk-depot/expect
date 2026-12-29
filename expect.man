@@ -105,7 +105,7 @@ reads
 .I cmdfile
 for a list of commands to execute.
 .B Expect
-may also be invoked implicitly on systems which support the #! notation
+may also be invoked implicitly on systems which support the #!\& notation
 by marking the script executable, and making the first line in your script:
 
     #!/usr/bin/expect \-f
@@ -161,7 +161,7 @@ The
 .B \-f
 flag prefaces a file from which to read commands from.
 The flag itself is optional as it is only useful when using
-the #! notation (see above),
+the #!\& notation (see above),
 so that other arguments may be supplied on the command line.
 (When using Expectk, this option is specified as
 .BR \-file .)
@@ -204,7 +204,7 @@ may be used to delimit the end of the options.  This is useful if
 you want to pass an option-like argument to your script without it being
 interpreted by
 .BR Expect .
-This can usefully be placed in the #! line to prevent any flag-like
+This can usefully be placed in the #!\& line to prevent any flag-like
 interpretation by Expect.  For example, the following will leave the
 original arguments (including the script name) in the variable
 .IR argv .
@@ -212,7 +212,7 @@ original arguments (including the script name) in the variable
     #!/usr/bin/expect \-\-
 
 Note that the usual getopt(3) and execve(2) conventions must be observed
-when adding arguments to the #! line.
+when adding arguments to the #!\& line.
 .PP
 The file $exp_library/expect.rc is sourced automatically if present, unless
 the
@@ -248,7 +248,7 @@ For example,
 the following prints out the name of the script and the first three arguments:
 .nf
 
-    send_user "$argv0 [lrange $argv 0 2]\\n"
+    send_user "$argv0 [lrange $argv 0 2]\en"
 
 .fi
 .SH COMMANDS
@@ -314,7 +314,7 @@ you will need to explicitly call
 .BR close .
 
 The
-.BR \-onexec
+.B \-onexec
 flag determines whether the spawn id will be closed in any new spawned
 processes or if the process is overlayed.  To leave a spawn id open,
 use the value 0.  A non-zero integer value will force the spawn closed
@@ -386,14 +386,14 @@ the password so that you only have to type it once.
 command which demonstrates how to turn off password echoing.)
 .nf
 
-    send_user "password?\\ "
-    expect_user \-re "(.*)\\n"
+    send_user "password?\e "
+    expect_user \-re "(.*)\en"
     for {} 1 {} {
         if {[fork]!=0} {sleep 3600;continue}
         disconnect
         spawn priv_prog
         expect Password:
-        send "$expect_out(1,string)\\r"
+        send "$expect_out(1,string)\er"
         . . .
         exit
     }
@@ -639,7 +639,7 @@ is presumed to be a procedure defined elsewhere in the script.)
 
 .ta \w'      expect 'u +\w'invalid password    'u
     expect {
-        busy               {puts busy\\n ; exp_continue}
+        busy               {puts busy\en ; exp_continue}
         failed             abort
         "invalid password" abort
         timeout            abort
@@ -663,7 +663,7 @@ The previous example can be rewritten using a regexp as:
 
 .ta \w'      expect 'u +\w'connected    'u
     expect {
-        busy       {puts busy\\n ; exp_continue}
+        busy       {puts busy\en ; exp_continue}
         \-re "failed|invalid password" abort
         timeout    abort
         connected
@@ -684,7 +684,7 @@ Note that in many editors, the ^ and $ match the beginning and end of
 lines respectively. However, because expect is not line oriented,
 these characters match the beginning and end of the data (as opposed
 to lines) currently in the expect matching buffer.  (Also, see the
-note below on "system indigestion.")
+note below on "system indigestion".)
 
 The
 .B \-ex
@@ -747,7 +747,7 @@ and
 where X is a digit, corresponds to the substring position in the buffer.
 0 refers to strings which matched the entire pattern
 and is generated for glob patterns as well as regexp patterns.
-For example, if a process has produced output of "abcdefgh\\n", the result of:
+For example, if a process has produced output of "abcdefgh\en", the result of:
 .nf
 
     expect "cd"
@@ -760,8 +760,8 @@ is as if the following statements had executed:
     set expect_out(buffer) abcd
 
 .fi
-and "efgh\\n" is left in the output buffer.
-If a process produced the output "abbbcabkkkka\\n", the result of:
+and "efgh\en" is left in the output buffer.
+If a process produced the output "abbbcabkkkka\en", the result of:
 .nf
 
     expect \-indices \-re "b(b*).*(k+)"
@@ -782,7 +782,7 @@ is as if the following statements had executed:
     set expect_out(buffer) abbbcabkkkk
 
 .fi
-and "a\\n" is left in the output buffer.  The pattern "*" (and \-re ".*") will
+and "a\en" is left in the output buffer.  The pattern "*" (and \-re ".*") will
 flush the output buffer without reading any more output from the
 process.
 .IP
@@ -816,7 +816,7 @@ password" from the spawn_id named by $proc2.
 .nf
 
     expect {
-        \-i $proc2 busy {puts busy\\n ; exp_continue}
+        \-i $proc2 busy {puts busy\en ; exp_continue}
         \-re "failed|invalid password" abort
         timeout abort
         connected
@@ -824,7 +824,7 @@ password" from the spawn_id named by $proc2.
 
 .fi
 The value of the global variable
-.I any_spawn_id
+.IR any_spawn_id
 may be used to match patterns to any spawn_ids that are named
 with all other
 .B \-i
@@ -876,19 +876,19 @@ statement (to look for the prompt again) if the rlogin prompts for a password.
         Password: {
             stty \-echo
             send_user "password (for $user) on $host: "
-            expect_user \-re "(.*)\\n"
-            send_user "\\n"
-            send "$expect_out(1,string)\\r"
+            expect_user \-re "(.*)\en"
+            send_user "\en"
+            send "$expect_out(1,string)\er"
             stty echo
             exp_continue
         } incorrect {
-            send_user "invalid password or account\\n"
+            send_user "invalid password or account\en"
             exit
         } timeout {
-            send_user "connection to $host timed out\\n"
+            send_user "connection to $host timed out\en"
             exit
         } eof {
-            send_user \\
+            send_user \e
                 "connection to host failed: $expect_out(buffer)"
             exit
         } \-re $prompt
@@ -912,7 +912,7 @@ current action.
     stty raw \-echo
     expect_after {
         \-i $user_spawn_id
-        "p" {send "\\r\\r\\r"; exp_continue}
+        "p" {send "\er\er\er"; exp_continue}
         "+" {incr foo; exp_continue}
         "i" {interact; exp_continue}
         "quit" exit
@@ -951,7 +951,7 @@ The pattern
 and
 .B default
 are meaningless to
-.BR expect_background
+.B expect_background
 and are silently discarded.
 Otherwise, the
 .B expect_background
@@ -1121,14 +1121,14 @@ interpreter runs interactively.
 .nf
 
 .ta \w'    interact 'u +\w'$CTRLZ  'u +\w'{'u
-    set CTRLZ \\032
+    set CTRLZ \e032
     interact {
         \-reset $CTRLZ {exec kill \-STOP [pid]}
-        \\001   {send_user "you typed a control\-A\\n";
-                send "\\001"
+        \e001   {send_user "you typed a control\-A\en";
+                send "\e001"
                }
         $      {send_user "The date is [clock format [clock seconds]]."}
-        \\003   exit
+        \e003   exit
         foo    {send_user "bar"}
         ~~
     }
@@ -1199,7 +1199,7 @@ not typed anything for an hour but who still get frequent system
 messages:
 .nf
 
-    interact \-input $user_spawn_id timeout 3600 return \-output \\
+    interact \-input $user_spawn_id timeout 3600 return \-output \e
         $spawn_id 
 
 .fi
@@ -1316,7 +1316,7 @@ logs the rest of the line.
 .nf
 
     proc lognumber {} {
-        interact \-nobuffer \-re "(.*)\\r" return
+        interact \-nobuffer \-re "(.*)\er" return
         puts $log "[clock format [clock seconds]]: dialed $interact_out(1,string)"
     }
 
@@ -1547,7 +1547,7 @@ the current process.
 .TP
 .BI overlay " [\-# spawn_id] [\-# spawn_id] [...] program [args]"
 executes
-.IR "program args"
+.I "program args"
 in place of the current
 .B Expect
 program, which terminates.
@@ -1623,12 +1623,12 @@ will record null bytes to the log and stdout.
 .TP
 .BI send " [\-flags] string"
 Sends
-.IR string
+.I string
 to the current process.
 For example, the command
 .nf
 
-    send "hello world\\r"
+    send "hello world\er"
 
 .fi
 sends the characters, h e l l o <blank> w o r l d <return> to the 
@@ -1639,7 +1639,7 @@ which can build arbitrarily complex strings.)
 .IP
 Characters are sent immediately although programs with line-buffered input
 will not read the characters until a return character is sent.  A return
-character is denoted "\\r".
+character is denoted "\er".
 
 The
 .B \-\-
@@ -1662,10 +1662,10 @@ The
 flag disables this translation.
 
 The
-.BR \-null
+.B \-null
 flag sends null characters (0 bytes).  By default, one null is sent.
 An integer may follow the
-.BR \-null
+.B \-null
 to indicate how many nulls to send.
 
 The
@@ -1755,7 +1755,7 @@ by a delay as in:
     # Wait for 5 seconds for exec to complete
     spawn telnet very.secure.gov
     sleep 5
-    send password\\r
+    send password\er
 
 .fi
 .B exp_send
@@ -1907,7 +1907,9 @@ be to reboot.
 
 If
 .I program
-cannot be spawned successfully because exec(2) fails (e.g. when
+cannot be spawned successfully because
+.BR exec (2)
+fails (e.g. when
 .I program
 doesn't exist), an error message will be returned by the next
 .B interact
@@ -1986,7 +1988,7 @@ most recent non-info arguments given.
 changes terminal modes similarly to the external stty command.
 
 By default, the controlling terminal is accessed.  Other terminals can
-be accessed by appending "< /dev/tty..." to the command.  (Note that
+be accessed by appending "< /dev/tty...\&" to the command.  (Note that
 the arguments should not be grouped into a single argument.)
 
 Requests for status return it as the result of the command.  If no status
@@ -2018,7 +2020,7 @@ scripts to avoid embedding passwords in them.
 
     stty \-echo
     send_user "Password: "
-    expect_user \-re "(.*)\\n"
+    expect_user \-re "(.*)\en"
     set password $expect_out(1,string)
     stty echo
 
@@ -2063,22 +2065,22 @@ weekday name (i.e., Sat).  Others are:
     %b      abbreviated month name
     %B      full month name
     %c      date-time as in: Wed Oct  6 11:45:56 1993
-    %d      day of the month (01-31)
-    %H      hour (00-23)
-    %I      hour (01-12)
-    %j      day (001-366)
-    %m      month (01-12)
-    %M      minute (00-59)
+    %d      day of the month (01\(en31)
+    %H      hour (00\(en23)
+    %I      hour (01\(en12)
+    %j      day (001\(en366)
+    %m      month (01\(en12)
+    %M      minute (00\(en59)
     %p      am or pm
-    %S      second (00-61)
-    %u      day (1-7, Monday is first day of week)
-    %U      week (00-53, first Sunday is first day of week one)
-    %V      week (01-53, ISO 8601 style)
-    %w      day (0-6)
-    %W      week (00-53, first Monday is first day of week one)
+    %S      second (00\(en61)
+    %u      day (1\(en7, Monday is first day of week)
+    %U      week (00\(en53, first Sunday is first day of week one)
+    %V      week (01\(en53, ISO 8601 style)
+    %w      day (0\(en6)
+    %W      week (00\(en53, first Monday is first day of week one)
     %x      date-time as in: Wed Oct  6 1993
     %X      time as in: 23:59:59
-    %y      year (00-99)
+    %y      year (00\(en99)
     %Y      year as in: 1993
     %Z      timezone (or nothing if not determinable)
     %%      a bare percent sign
@@ -2113,7 +2115,9 @@ If
 is the string SIG_DFL, the signals are result to the system default.
 .I signals
 is either a single signal or a list of signals.  Signals may be specified
-numerically or symbolically as per signal(3).  The "SIG" prefix may be omitted.
+numerically or symbolically as per
+.BR signal (3).
+The "SIG" prefix may be omitted.
 
 With no arguments (or the argument \-number),
 .B trap
@@ -2327,12 +2331,12 @@ variants and
 .BR interact )
 use a heuristic to decide if the list is actually one argument or
 many.  The heuristic can fail only in the case when the list actually
-does represent a single argument which has multiple embedded \\n's
+does represent a single argument which has multiple embedded \en's
 with non-whitespace characters between them.  This seems sufficiently
 improbable, however the argument "\-nobrace" can be used to force a
 single argument to be handled as a single argument.  This could
 conceivably be used with machine-generated Expect code.  Similarly,
--brace forces a single argument to be handle as multiple patterns/actions.
+\-brace forces a single argument to be handle as multiple patterns/actions.
 
 .SH BUGS
 It was really tempting to name the program "sex" (for either "Smart EXec"
@@ -2357,7 +2361,7 @@ Upgrade to IRIX 6.1.
 
 Telnet (verified only under SunOS 4.1.2) hangs if TERM is not set.
 This is a problem under cron, at and in cgi scripts, which do not
-define TERM.  Thus, you must set it explicitly - to what type is
+define TERM.  Thus, you must set it explicitly \(en to what type is
 usually irrelevant.  It just has to be set to something!  The
 following probably suffices for most cases.
 .nf
@@ -2369,7 +2373,7 @@ following probably suffices for most cases.
 Tip (verified only under BSDI BSD/OS 3.1 i386) hangs if SHELL and HOME
 are not set.  This is a problem under cron, at and in cgi scripts,
 which do not define these environment variables.  Thus, you must set
-them explicitly - to what type is usually irrelevant.  It just has to
+them explicitly \(en to what type is usually irrelevant.  It just has to
 be set to something!  The following probably suffices for most cases.
 .nf
 
@@ -2412,10 +2416,10 @@ the hardware is ready to receive input.  The following example uses
 both strategies:
 .nf
 
-    send "speed 9600\\r";
+    send "speed 9600\er";
     sleep 1
     expect {
-        timeout {send "\\r"; exp_continue}
+        timeout {send "\er"; exp_continue}
         $prompt
     }
 
@@ -2446,7 +2450,7 @@ the environment variable EXPECT_PROMPT.  Code like the following
 can be used.  If EXPECT_PROMPT doesn't exist, the code still has a good chance of functioning correctly.
 .nf
 
-    set prompt "(%|#|\\\\$) $"          ;# default prompt
+    set prompt "(%|#|\e\e$) $"          ;# default prompt
     catch {set prompt $env(EXPECT_PROMPT)}
 
     expect \-re $prompt
@@ -2504,8 +2508,8 @@ is ever moved around, you won't have to edit the line itself.
 
 Newlines are usually converted to carriage return, linefeed sequences
 when output by the terminal driver.  Thus, if you want a pattern that
-explicitly matches the two lines, from, say, printf("foo\\nbar"),
-you should use the pattern "foo\\r\\nbar".
+explicitly matches the two lines, from, say, printf("foo\enbar"),
+you should use the pattern "foo\er\enbar".
 .PP
 A similar translation occurs when reading from the user, via
 .BR expect_user .
@@ -2558,43 +2562,43 @@ script.
 .br
 .I
 "Exploring Expect: A Tcl-Based Toolkit for Automating Interactive Programs"
-\fRby Don Libes, pp. 602, ISBN 1-56592-090-2, O'Reilly and Associates, 1995.
+\fRby Don Libes, pp.\& 602, ISBN 1-56592-090-2, O'Reilly and Associates, 1995.
 .br
 .I
 "expect: Curing Those Uncontrollable Fits of Interactivity" \fRby Don Libes,
 Proceedings of the Summer 1990 USENIX Conference,
-Anaheim, California, June 11-15, 1990.
+Anaheim, California, June 11\(en15, 1990.
 .br
 .I
 "Using
 .B expect
 to Automate System Administration Tasks" \fRby Don Libes,
 Proceedings of the 1990 USENIX Large Installation Systems Administration
-Conference, Colorado Springs, Colorado, October 17-19, 1990.
+Conference, Colorado Springs, Colorado, October 17\(en19, 1990.
 .br
 .I
 "Tcl: An Embeddable Command Language" \fRby John Ousterhout,
 Proceedings of the Winter 1990 USENIX Conference,
-Washington, D.C., January 22-26, 1990.
+Washington, D.C., January 22\(en26, 1990.
 .br
 .I
 "expect: Scripts for Controlling Interactive Programs" \fRby Don Libes,
-Computing Systems, Vol. 4, No. 2, University of California Press Journals,
+Computing Systems, Vol. 4, No.\& 2, University of California Press Journals,
 November 1991.
 .br
 .I
 "Regression Testing and Conformance Testing Interactive Programs", \fRby Don
-Libes, Proceedings of the Summer 1992 USENIX Conference, pp. 135-144,
-San Antonio, TX, June 12-15, 1992.
+Libes, Proceedings of the Summer 1992 USENIX Conference, pp. 135\(en144,
+San Antonio, TX, June 12\(en15, 1992.
 .br
 .I
 "Kibitz \- Connecting Multiple Interactive Programs Together", \fRby Don Libes,
 Software \- Practice & Experience, John Wiley & Sons, West Sussex, England,
-Vol. 23, No. 5, May, 1993.
+Vol. 23, No.\& 5, May, 1993.
 .br
 .I
 "A Debugger for Tcl Applications", \fRby Don Libes,
-Proceedings of the 1993 Tcl/Tk Workshop, Berkeley, CA, June 10-11, 1993.
+Proceedings of the 1993 Tcl/Tk Workshop, Berkeley, CA, June 10\(en11, 1993.
 .SH AUTHOR
 Don Libes, National Institute of Standards and Technology
 .SH ACKNOWLEDGMENTS
@@ -2609,7 +2613,7 @@ and gave other assistance.
 .PP
 Design and implementation of
 .B Expect
-was paid for in part by the U.S. government and is therefore in the public
+was paid for in part by the U.S.\& government and is therefore in the public
 domain.
 However the author and NIST would like credit
 if this program and documentation or portions of them are used.

@@ -3,7 +3,6 @@
 mkpasswd \- generate new password, optionally apply it to a user
 .SH SYNOPSIS
 .B mkpasswd
-.I
 [
 .I args
 ]
@@ -36,7 +35,7 @@ The
 flag defines the length of the password.  The default is 9.  
 The following example creates a 20 character password.
 
-	mkpasswd -l 20
+	mkpasswd \-l 20
 
 The
 .B \-d
@@ -44,7 +43,7 @@ flag defines the number of digits that must be in the password.
 The default is 2.  The following example creates a password with
 3 digits.
 
-	mkpasswd -d 3
+	mkpasswd \-d 3
 
 The
 .B \-c
@@ -82,7 +81,7 @@ By default, it is suppressed.
 The following example creates a 15-character password
 that contains 3 digits and 5 uppercase characters.
 
-	mkpasswd -l 15 -d 3 -C 5
+	mkpasswd \-l 15 \-d 3 \-C 5
 
 .SH SEE ALSO
 .I

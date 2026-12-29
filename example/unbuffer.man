@@ -15,7 +15,7 @@ For example, suppose you are watching the output from a fifo by running it
 through od and then more.  
 .nf
 
-	od -c /tmp/fifo | more
+	od \-c /tmp/fifo | more
 
 .fi
 You will not see anything until a full page
@@ -25,21 +25,21 @@ You can disable this automatic buffering as follows:
 
 .nf
 
-	unbuffer od -c /tmp/fifo | more
+	unbuffer od \-c /tmp/fifo | more
 
 .fi
-Normally, unbuffer does not read from stdin.  This simplifies use of unbuffer in some situations.  To use unbuffer in a pipeline, use the -p flag.
+Normally, unbuffer does not read from stdin.  This simplifies use of unbuffer in some situations.  To use unbuffer in a pipeline, use the \-p flag.
 Example:
 .nf
 
-        process1 | unbuffer -p process2 | process3
+        process1 | unbuffer \-p process2 | process3
 .fi
 .SH CAVEATS
 
-unbuffer -p may appear to work incorrectly if a process feeding input
+unbuffer \-p may appear to work incorrectly if a process feeding input
 to unbuffer exits.  Consider:
 .nf
-        process1 | unbuffer -p process2 | process3
+        process1 | unbuffer \-p process2 | process3
 
 .fi
 If process1 exits, process2 may not yet have finished.  It is
