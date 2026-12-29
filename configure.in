@@ -3,7 +3,7 @@ dnl Process this file with autoconf to produce a configure script.
 dnl
 AC_REVISION($Id: configure.in,v 5.82 2013/11/04 19:03:00 andreas_kupries Exp $)
 
-AC_INIT([expect],[6.0a2])
+AC_INIT([expect],[6.0a3])
 
 TEA_INIT([3.9])
 
