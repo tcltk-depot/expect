@@ -19,7 +19,7 @@ if one is provided as an argument).  When called as decryptdir
 
 .SH NOTES
 When encrypting, you are prompted twice for the password as a
-precautionary measure.  It would be a disaster to encrypt files a
+precautionary measure.  It would be a disaster to encrypt files with a
 password that wasn't what you intended.
 
 In contrast, when decrypting, you are only prompted once.  If it's the
