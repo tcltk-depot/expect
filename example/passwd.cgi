@@ -1,4 +1,5 @@
-#!/depot/path/expect --
+#!/usr/bin/env tclsh
+package require Expect
 
 # This is a CGI script to process requests created by the accompanying
 # passwd.html form.  This script is pretty basic, although it is

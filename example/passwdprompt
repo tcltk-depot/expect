@@ -1,4 +1,5 @@
-#!/depot/path/expect
+#!/usr/bin/env tclsh
+package require Expect
 
 # This script prompts for a passwd from stdin while echoing *'s
 

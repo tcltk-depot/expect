@@ -1,5 +1,5 @@
-#!/depot/path/expect -f
-
+#!/usr/bin/env tclsh
+package require Expect
 
 # separate address into user and host
 regexp (.*)@(.*) $argv ignore user host

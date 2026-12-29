@@ -1,4 +1,6 @@
-#!/depot/path/expect --
+#!/usr/bin/env tclsh
+package require Expect
+
 # xrlogin - rlogin but with current DISPLAY
 #
 # You can extend this idea to save any arbitrary information across rlogin

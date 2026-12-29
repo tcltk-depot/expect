@@ -1,4 +1,5 @@
-#!/depot/path/expectk
+#!/usr/bin/env tclsh
+package require Expect
 
 # Name: tkterm - terminal emulator using Expect and Tk text widget, v3.0
 # Author: Don Libes, July '94

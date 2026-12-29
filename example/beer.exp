@@ -1,4 +1,5 @@
-#!/depot/path/expect -f
+#!/usr/bin/env tclsh
+package require Expect
 
 # 99 bottles of beer on the wall, Expect-style
 # Author: Don Libes <libes@nist.gov>
